@@ -27,5 +27,6 @@ env/
 # --- Sistema operativo / editores ---
 .DS_Store
 Thumbs.db
+.syncmetadata
 .vscode/
 .idea/
