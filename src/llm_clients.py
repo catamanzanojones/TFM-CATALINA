@@ -64,3 +64,22 @@ def embeber_textos(textos: list[str]) -> list[list[float]]:
         )
         vectores.extend(e.values for e in respuesta.embeddings)
     return vectores
+
+
+def generar_texto(mensaje: str, instrucciones: str) -> str:
+    """
+    Respuesta del LLM a un mensaje, con unas instrucciones de sistema.
+
+    No se envía temperatura: los modelos Gemini 3.6 y posteriores la ignoran y
+    Google pide quitarla. La misma pregunta puede dar redacciones distintas.
+    """
+    respuesta = con_reintentos(
+        cliente_gemini().models.generate_content,
+        model=config.MODELO_LLM,
+        contents=mensaje,
+        config=types.GenerateContentConfig(system_instruction=instrucciones),
+    )
+    if not respuesta.text:
+        motivo = respuesta.candidates[0].finish_reason if respuesta.candidates else "sin candidatos"
+        raise RuntimeError(f"El modelo no ha devuelto texto (motivo: {motivo})")
+    return respuesta.text.strip()
