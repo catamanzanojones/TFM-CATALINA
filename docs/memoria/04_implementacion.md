@@ -515,8 +515,8 @@ Métodos implementados (`ROUTER_METODO` en `config.py`):
 - **Títulos generados, no escritos a mano**: las listas de apartados disponibles y
   no disponibles salen del almacén de secciones, sin texto del libro.
 - **Caché** de las decisiones del LLM en `storage/cache_router.json`.
-- El método activo es `umbral`, de forma **provisional**: falta comparar los tres
-  (la cuota diaria del LLM no alcanzó; ver E17).
+- **Método elegido: `hibrido`**. En la calibración acierta más que el umbral y
+  llama al LLM en 14 de 36 preguntas, no en todas (ver E19).
 
 La salida del pipeline muestra la decisión y su motivo; `--sin-router` lo
 desactiva. **Cuota diaria**: `con_reintentos` ya no reintenta si el límite agotado
@@ -806,9 +806,7 @@ de 18 de fuera (exactitud equilibrada 0,917). Dejando una pregunta fuera cada ve
 *Conclusión*: los temas ajenos y la cultura general se separan bien (ninguno pasa de
 0,61), pero los dos grupos se solapan entre 0,674 y 0,765. El coseno mide si el tema
 se parece, no si la respuesta está en el corpus. Un umbral único no puede resolver
-esa franja, lo que justifica probar un LLM en ella. *Pendiente*: la comparación con
-el LLM y el híbrido. El plan gratuito limita `gemini-3.8-flash` a 20 peticiones al
-día, y el híbrido necesita el LLM en 14 de las 36 preguntas.
+esa franja, lo que justifica probar un LLM en ella (ver E19).
 
 **E18 — Recuperación sobre el dataset de evaluación** (provisional hasta validar el
 dataset). *Objetivo*: medir el retriever sin LLM. *Procedimiento*: 15 preguntas del
@@ -830,6 +828,34 @@ vecinos temáticos, que desplazan al otro. El caso extremo es m04 (recargar y di
 regla general de las acciones secundarias queda en el puesto 44, porque la pregunta
 no la nombra. Subir k a 7 recuperaría m02, pero no m04. Cautela: son pocas preguntas
 y la perfección en las directas puede indicar que son fáciles.
+
+**E19 — Comparación de los métodos del router**. *Objetivo*: elegir entre umbral,
+LLM e híbrido usando solo las 36 preguntas de calibración. *Regla fijada de
+antemano*: mayor exactitud equilibrada y, si empatan, menos llamadas al LLM.
+*Modelo*: `gemini-3.8-flash`, razonamiento bajo. Script: `scripts/calibrar_router.py`.
+
+| Método | Válidas aceptadas | De fuera rechazadas | Exactitud equilibrada | Dejando una fuera | Llamadas al LLM |
+|---|---|---|---|---|---|
+| Umbral (0,72) | 17/18 | 16/18 | 0,917 | 0,889 | 0 |
+| LLM (22 de 36 preguntas) | 14/14 | 8/8 | incompleto | no aplica | 36 |
+| Híbrido [0,67, 0,766) | 18/18 | 18/18 | 1,000 | 0,944 | 14 |
+
+El LLM solo se ha probado con 22 preguntas, porque el plan gratuito permite 20
+peticiones al día por proyecto. Entre ellas están las 14 de la zona gris, así que el
+resultado del híbrido sí es completo. Las otras 14 no pueden cambiar la elección:
+aunque el LLM las acertase todas, empataría con el híbrido y haría 36 llamadas.
+
+El LLM corrige los tres errores del umbral (E17): acepta la pregunta coloquial del
+agarre y rechaza la del depredador Sirena y la de *El Réquiem*. Dejando una pregunta
+fuera cada vez, el híbrido falla dos: justo las que fijan los límites de la zona gris
+(agarre, 0,674, y Sirena, 0,765). Al quitarlas, la zona se estrecha y las decide el
+coseno.
+
+*Conclusión*: se adopta el **híbrido**. El 1,000 es optimista, porque los límites se
+ajustaron con esas mismas preguntas; 0,944 es una estimación más prudente. Su punto
+débil son los límites, que dependen de una sola pregunta cada uno. La medida
+independiente será la del dataset de evaluación, donde 7 de las 19 preguntas caen en
+la zona gris (*pendiente*).
 
 ### Pendientes (si da tiempo)
 - **P1 — Chunking de tamaño fijo vs. estructural**: misma evaluación con ambos
