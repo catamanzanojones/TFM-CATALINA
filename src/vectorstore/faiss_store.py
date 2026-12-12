@@ -73,7 +73,9 @@ def guardar_secciones(almacen: dict, nombre: str) -> None:
     """Almacén de secciones (para la expansión al padre)."""
     datos = {}
     for s in almacen.values():
-        paginas = [p for p, _ in s.lineas if p is not None]
+        # Solo cuentan las líneas con texto: la línea en blanco que separa dos
+        # páginas lleva el número de la siguiente y alargaría el rango citado.
+        paginas = [p for p, linea in s.lineas if p is not None and linea.strip()]
         datos[s.id] = {
             "titulo": s.titulo, "nivel": s.nivel, "padre_id": s.padre_id,
             "hijos_ids": s.hijos_ids, "texto": "\n".join(l for _, l in s.lineas).strip(),
