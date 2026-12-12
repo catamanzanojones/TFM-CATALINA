@@ -60,7 +60,7 @@ MAX_CONTEXTO_PADRE = 6000    # caracteres; tope de una sección expandida (ver E
 
 # --- Router: ¿se puede responder con el corpus? ---
 USAR_ROUTER = True
-ROUTER_METODO = "umbral"     # "umbral", "llm" o "hibrido" (provisional hasta compararlos)
+ROUTER_METODO = "hibrido"    # "umbral", "llm" o "hibrido" (elegido en el experimento E19)
 # Calibrados con scripts/calibrar_router.py (experimento E17)
 ROUTER_UMBRAL = 0.72         # método "umbral": por debajo, FUERA
 ROUTER_UMBRAL_BAJO = 0.67    # método "hibrido": por debajo, FUERA sin preguntar al LLM
