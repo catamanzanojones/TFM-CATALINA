@@ -491,6 +491,48 @@ redacciones distintas, algo a tener en cuenta en la evaluación.
 fragmentos recuperados y los contextos leídos por el LLM. Desde la terminal:
 `python -m src.pipeline "pregunta" [-k 3] [--sin-expansion]`.
 
+## Router y dataset de evaluación
+
+### Router (`src/routing/router.py`)
+Decide si la pregunta se puede responder con las **páginas indexadas**. Una
+pregunta del mismo juego sobre un capítulo no indexado cuenta como "fuera". Si la
+rechaza, el pipeline devuelve la frase fija sin llamar al modelo de generación.
+
+Métodos implementados (`ROUTER_METODO` en `config.py`):
+
+| Método | Cómo decide | Llamadas al LLM |
+|---|---|---|
+| `umbral` | Coseno del mejor fragmento ≥ `ROUTER_UMBRAL` (0,72) | 0 |
+| `llm` | El LLM lee la pregunta y los títulos del libro y contesta DENTRO o FUERA | 1 |
+| `hibrido` | < 0,67 fuera; ≥ 0,766 dentro; entre medias decide el LLM | 0 o 1 |
+
+**Decisiones**:
+- **La búsqueda va antes que el router**: el umbral necesita el coseno del mejor
+  fragmento. Solo cuesta un embedding y, si se acepta la pregunta, se reutiliza.
+- **Los errores no cuestan lo mismo**: rechazar una pregunta válida no tiene
+  arreglo; aceptar una mala todavía la puede frenar el prompt (E16). Una salida
+  inesperada del LLM se trata como DENTRO.
+- **Títulos generados, no escritos a mano**: las listas de apartados disponibles y
+  no disponibles salen del almacén de secciones, sin texto del libro.
+- **Caché** de las decisiones del LLM en `storage/cache_router.json`.
+- El método activo es `umbral`, de forma **provisional**: falta comparar los tres
+  (la cuota diaria del LLM no alcanzó; ver E17).
+
+La salida del pipeline muestra la decisión y su motivo; `--sin-router` lo
+desactiva. **Cuota diaria**: `con_reintentos` ya no reintenta si el límite agotado
+es el diario, porque no se renueva en segundos.
+
+### Dataset de evaluación (`eval/dataset.json`)
+19 preguntas: 11 directas (3 de Reglas, 3 de Personajes, 3 de Disciplinas, 2 de
+Sistemas avanzados), 4 multi-hop y 4 fuera de dominio. Respuestas resumidas, sin
+texto literal, y páginas fijadas leyendo el libro antes de buscar. Son distintas de
+las de calibración (`eval/calibracion_router.json`).
+
+**Decisión**: `fragmentos_correctos` es una lista por cada dato necesario, con los
+fragmentos que lo contienen. El libro repite reglas (la fórmula de la Salud aparece
+en cuatro sitios) y exigir uno concreto contaría como fallo un acierto. Todas están
+en estado `pendiente_validacion` hasta revisarlas en el PDF.
+
 ---
 
 ## Registro de experimentos
@@ -736,6 +778,58 @@ se gasta una llamada al LLM. La distancia entre puntuaciones sugiere que el rout
 podría usar un umbral, aunque una sola pregunta, y tan alejada del tema, no
 permite fijarlo: habrá que probar también preguntas de rol que no estén en el
 corpus.
+
+**E17 — Coseno dentro y fuera de dominio: calibración del umbral**. *Objetivo*:
+ver si un umbral de similitud basta como router. *Procedimiento*: 36 preguntas (18
+dentro y 18 fuera), con casos difíciles a propósito; coseno del mejor fragmento. Se
+prueban los puntos medios entre cosenos consecutivos y se elige el de mayor
+exactitud equilibrada. Script: `scripts/calibrar_router.py --sin-llm`.
+
+| Grupo | n | Mín. | Mediana | Máx. |
+|---|---|---|---|---|
+| Dentro, normal | 6 | 0,783 | 0,795 | 0,824 |
+| Dentro, mal redactada | 6 | 0,674 | 0,751 | 0,782 |
+| Dentro, muy corta | 6 | 0,729 | 0,755 | 0,792 |
+| Fuera, capítulo no indexado | 6 | 0,632 | 0,685 | 0,765 |
+| Fuera, otro juego o edición | 5 | 0,603 | 0,661 | 0,755 |
+| Fuera, cultura vampírica | 4 | 0,556 | 0,587 | 0,610 |
+| Fuera, tema ajeno | 3 | 0,505 | 0,539 | 0,552 |
+
+Umbral óptimo 0,7231, redondeado a **0,72**: acepta 17 de 18 válidas y rechaza 16
+de 18 de fuera (exactitud equilibrada 0,917). Dejando una pregunta fuera cada vez:
+0,889, con el umbral entre 0,709 y 0,728. Errores:
+- Rechaza "si me agarran en una pelea como me suelto" (0,674): válida, pero
+  coloquial.
+- Acepta la del depredador Sirena (0,765), de un capítulo no indexado, y la de la
+  Potestas en *Vampiro: El Réquiem* (0,755), de otro juego.
+
+*Conclusión*: los temas ajenos y la cultura general se separan bien (ninguno pasa de
+0,61), pero los dos grupos se solapan entre 0,674 y 0,765. El coseno mide si el tema
+se parece, no si la respuesta está en el corpus. Un umbral único no puede resolver
+esa franja, lo que justifica probar un LLM en ella. *Pendiente*: la comparación con
+el LLM y el híbrido. El plan gratuito limita `gemini-3.8-flash` a 20 peticiones al
+día, y el híbrido necesita el LLM en 14 de las 36 preguntas.
+
+**E18 — Recuperación sobre el dataset de evaluación** (provisional hasta validar el
+dataset). *Objetivo*: medir el retriever sin LLM. *Procedimiento*: 15 preguntas del
+dominio; el puesto de una pregunta es el del último dato necesario. Script:
+`scripts/evaluar_router_recuperacion.py`.
+
+| Tipo | n | Top-1 | Top-3 | Top-5 | MRR |
+|---|---|---|---|---|---|
+| Directas | 11 | 1,00 | 1,00 | 1,00 | 1,00 |
+| Multi-hop | 4 | 0,00 | 0,25 | 0,50 | 0,22 |
+| Total | 15 | 0,73 | 0,80 | 0,87 | 0,79 |
+
+En multi-hop, con dos datos por pregunta, el top-1 siempre es 0 y el MRR, como
+mucho, 0,5. Puestos de cada dato: m01, 1 y 2; m02, 7 y 1; m03, 5 y 1; m04, 1 y 44.
+
+*Conclusión*: el retriever resuelve bien las preguntas directas; el problema son
+las multi-hop. En las cuatro, un dato queda en el primer puesto y arrastra a sus
+vecinos temáticos, que desplazan al otro. El caso extremo es m04 (recargar y disparar): la
+regla general de las acciones secundarias queda en el puesto 44, porque la pregunta
+no la nombra. Subir k a 7 recuperaría m02, pero no m04. Cautela: son pocas preguntas
+y la perfección en las directas puede indicar que son fáciles.
 
 ### Pendientes (si da tiempo)
 - **P1 — Chunking de tamaño fijo vs. estructural**: misma evaluación con ambos
