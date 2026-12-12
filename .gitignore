@@ -30,3 +30,7 @@ Thumbs.db
 .syncmetadata
 .vscode/
 .idea/
+
+# --- Configuración local del asistente ---
+CLAUDE.md
+.claude/
