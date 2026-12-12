@@ -316,7 +316,7 @@ columna llegan partidos en dos párrafos dentro del chunk (p. ej. "...Tira Astuc
 se descartó: solo hay 15 casos en el corpus y casi todos son maquetación de
 tablas o listas, que una regla automática estropearía (ver E8).
 
-### Expansión al padre (prevista)
+### Expansión al padre (diseño)
 Se busca con chunks pequeños (precisos), pero al LLM se le entrega el
 **ancestro más grande que quepa en un tope de 6000 caracteres** (p. ej. un
 chunk de "Puntería certera" entregaría "Celeridad > Nivel 4" completo, 1.212
@@ -418,6 +418,78 @@ de similitudes) y búsqueda libre top-5.
 - **Se guarda en el repositorio sin salidas**: contienen texto del libro
   (copyright) y el repositorio es público. Se ejecuta en local.
 - Verificado ejecutándolo entero con `nbconvert`: 44 celdas, 0 errores.
+
+## Recuperación, generación con citas y pipeline
+
+Recorrido de una pregunta: embedding de consulta → top-k en FAISS → expansión al
+padre (opcional) → prompt → respuesta con citas → comprobación de las citas.
+
+### Retriever (`src/retrieval/retriever.py`)
+`recuperar(pregunta, k)` une dos piezas ya existentes: `embeber_consulta` (prefijo de
+consulta y caché) e `IndiceVectorial.buscar` (normalización y coseno exacto).
+Devuelve cada fragmento con su puesto, su puntuación, su ruta y sus páginas.
+`TOP_K = 5` en `config.py`.
+
+**Decisión**: sin umbral mínimo de similitud. Devuelve siempre k fragmentos,
+aunque ninguno sea relevante (ver E9); filtrar es tarea del router (pendiente).
+
+### Expansión al padre (`src/retrieval/expansion.py`)
+Se busca con fragmentos pequeños y se entrega al LLM la sección que los rodea.
+Para cada fragmento se prueban sus secciones de la más general a la más concreta
+y se elige la primera cuyo texto completo (con subsecciones) quepa en
+`MAX_CONTEXTO_PADRE = 6000` caracteres. Si varios fragmentos llevan a la misma
+sección, se envía una vez, en el puesto del mejor.
+
+**Decisiones**:
+- **Ancestro más grande que quepa**, y no solo el padre inmediato: es la regla
+  fijada en el diseño a partir de E6.
+- Si no cabe ningún ancestro, se prueba con la **propia sección**: recompone las
+  que el chunker partió por superar 3000 caracteres. Si tampoco cabe, se entrega
+  el fragmento original.
+- Se aplica **después** de buscar: no altera el ranking, de modo que P4 comparará
+  solo el efecto del contexto. Se activa con `EXPANDIR_CONTEXTO` o con el
+  parámetro `expandir_padre`.
+
+**Corrección en `faiss_store.py`**: el almacén calculaba mal la última página de
+33 de las 381 secciones con texto (ver E14).
+
+### Generación con citas (`src/generation/`)
+- `prompt.py`: instrucciones de sistema fijas y mensaje con los contextos
+  numerados, cada uno con su cabecera `[documento, págs. X–Y, ruta]`, seguidos de
+  la pregunta.
+- `generador.py`: llama al modelo, extrae las páginas citadas con una expresión
+  regular y comprueba que estén en el contexto enviado.
+- `llm_clients.generar_texto`: llamada a `gemini-3.8-flash` con los mismos
+  reintentos que los embeddings.
+
+**Decisiones del prompt**:
+
+| Instrucción | Motivo |
+|---|---|
+| Responder solo con el contexto | Que la respuesta proceda del libro y no de la memoria del modelo |
+| Citar tras cada afirmación, (pág. X) o (págs. X–Y) | Cada dato se puede comprobar por separado |
+| No citar las remisiones del libro ("ver pág. N") | El modelo no ha leído esas páginas |
+| Frase fija si no hay respuesta | Se detecta automáticamente (`sin_respuesta`) al evaluar |
+| Si falta una parte, decirlo | Evita completar con inventos las preguntas multi-hop |
+
+**Temperatura**: no se envía. Según la documentación de Google (consultada el
+12/12/2026: [Gemini 3.6](https://aistudio.google.com/docs/whats-new-gemini-3.6),
+[Gemini 3.8](https://aistudio.google.com/docs/whats-new-gemini-3.8)), estos
+modelos la ignoran y hay que quitarla de las peticiones. El nivel de razonamiento
+se deja por defecto (`medium`). Consecuencia: la misma pregunta puede dar
+redacciones distintas, algo a tener en cuenta en la evaluación.
+
+**Limitaciones**:
+- La comprobación de citas detecta páginas que no estaban en el contexto, pero no
+  si la afirmación es correcta.
+- `fuentes` es aproximada: la cita solo lleva la página, así que si dos contextos
+  la incluyen aparecen los dos.
+- La cita es tan precisa como el rango de páginas del contexto (ver E15).
+
+### Pipeline (`src/pipeline.py`)
+`preguntar(pregunta, k, expandir_padre)` devuelve la respuesta, las fuentes, los
+fragmentos recuperados y los contextos leídos por el LLM. Desde la terminal:
+`python -m src.pipeline "pregunta" [-k 3] [--sin-expansion]`.
 
 ---
 
@@ -585,6 +657,85 @@ general...); y el resto del libro (0,49-0,65). El embedding captura la
 jerarquía: los fragmentos de la misma disciplina quedan más cerca de la
 pregunta que el resto, en parte gracias a la ruta de títulos pasada como
 `title`. Confirma también la anisotropía de E9 (nada baja de 0,48).
+
+**E13 — Punto de control de la recuperación**. *Objetivo*: decidir si el
+dominio se mantiene (mínimo 3 aciertos de 5). *Procedimiento*: 5 preguntas, una
+por capítulo y una multi-hop, con su página y fragmento fijados leyendo el libro
+antes de buscar. Hay acierto si el top-5 contiene el fragmento con la respuesta;
+en la multi-hop, los dos. Script: `scripts/control_recuperacion.py`.
+
+| # | Pregunta | Página | Puesto | Coseno |
+|---|---|---|---|---|
+| 1 | ¿Cuánto daño agravado a la Salud puede curarse un vampiro cada noche? | 127 | 1 | 0,8238 |
+| 2 | ¿Cuánta Fuerza de Voluntad recupera un personaje al empezar una sesión? | 158 | 1 | 0,8132 |
+| 3 | ¿Puede un vampiro usar Dominación para obligar a alguien a contarle lo que sabe? | 255 | 3 | 0,7569 |
+| 4 | ¿Qué reserva de dados usa alguien que dispara una pistola en plena pelea cuerpo a cuerpo? | 302 | 1 | 0,7992 |
+| 5 | Multi-hop: ataque por sorpresa con Puño de Caín, ¿dificultad y tipo de daño? | 300 y 265 | 1 y 2 | 0,7831 y 0,7525 |
+
+*Conclusión*: 5 de 5; el dominio queda fijado. En la pregunta 3, los dos primeros
+puestos son otros fragmentos de Dominación: el tema se localiza bien, pero la
+regla concreta está en la sección general de características. Cautela: son solo 5
+preguntas y la multi-hop nombra el poder, lo que facilita encontrarlo.
+
+**E14 — Alcance de la expansión al padre**. *Objetivo*: comprobar la regla
+en todo el corpus. *Procedimiento*: expandir los 324 fragmentos uno a uno.
+
+| Contexto entregado | Fragmentos |
+|---|---|
+| Un ancestro | 163 (50 %) |
+| Su propia sección | 114 (35 %); en 39 de ellos hay más texto que en el fragmento |
+| El fragmento original (nada cabe en 6000) | 47 (15 %) |
+
+Ningún fragmento pierde texto al expandirse y ninguna sección supera el tope. La
+revisión destapó un **error de páginas**: la línea en blanco que separa dos
+páginas lleva el número de la siguiente y alargaba el rango de la sección anterior
+("Ataques por sorpresa", pág. 300, figuraba como 300-301). Corregido contando solo
+líneas con texto: cambian 33 de 381 secciones. Contraste con los 221 fragmentos
+que son una sección entera: coinciden todos menos uno (e0041, "La regla de oro"),
+cuyo rango de fragmento llega a la 131 aunque su texto acaba en la 130.
+*Conclusión*: la expansión aporta texto nuevo en 202 fragmentos como máximo
+(62 %); en el resto, el LLM lee lo mismo.
+
+**E15 — Respuestas con y sin expansión al padre**. *Objetivo*: primera
+comparación cualitativa (la cuantitativa es P4). *Procedimiento*: las 5 preguntas
+de E13 por el pipeline completo, en los dos modos; las respuestas se contrastan
+con el texto del libro y las páginas, con el PDF (pypdf).
+
+| # | Sin expansión: citas | Con expansión: citas | Caracteres de contexto |
+|---|---|---|---|
+| 1 | 127 | 127 | 5.196 → 10.758 |
+| 2 | 158–159, 127 | 127, 157–159 | 5.365 → 8.177 |
+| 3 | 255–256 | 255–256 | 7.581 → 8.730 |
+| 4 | 302 | 302 | 5.137 → 9.899 |
+| 5 | 300, 265 | 300, 265–266 | 4.463 → 7.630 |
+
+Las 10 respuestas son correctas y todas las citas incluyen la página real. Tres
+observaciones:
+- **Más completa en la pregunta 2**: solo con expansión se menciona la
+  recuperación de daño agravado, porque la sección "Curación" trae un apartado que
+  el retriever no había devuelto.
+- **Cita menos precisa**: el rango crece en las preguntas 2 (158–159 → 157–159) y 5
+  (265 → 265–266).
+- **Contradicción del reglamento**: el daño agravado a la Fuerza de Voluntad por
+  Ambición se recupera "al principio de la siguiente sesión" (pág. 127) o "al
+  final de una sesión" (pág. 159). El contexto expandido tenía las dos versiones y
+  el modelo dio la primera sin avisar.
+
+*Conclusión*: la expansión aumenta el contexto un 63 % de media (5.548 → 9.039
+caracteres) y con estas preguntas solo mejora una. No basta para decidir: hay que
+medirlo en P4 con preguntas más difíciles.
+
+**E16 — Pregunta fuera de dominio sin router**. *Objetivo*: ver si las
+instrucciones del prompt bastan para no responder. *Procedimiento*: "¿Quién ganó
+el Mundial de 2010?", con y sin expansión. *Datos*: en los dos modos contesta la
+frase fija "No lo sé: el contexto recuperado no contiene la respuesta", sin citas,
+aunque es un dato que el modelo con toda probabilidad conoce. El retriever
+devuelve igualmente 5 fragmentos; el mejor tiene un coseno de 0,505, frente a
+0,783-0,824 en las preguntas de E13. *Conclusión*: el prompt frena este caso, pero
+se gasta una llamada al LLM. La distancia entre puntuaciones sugiere que el router
+podría usar un umbral, aunque una sola pregunta, y tan alejada del tema, no
+permite fijarlo: habrá que probar también preguntas de rol que no estén en el
+corpus.
 
 ### Pendientes (si da tiempo)
 - **P1 — Chunking de tamaño fijo vs. estructural**: misma evaluación con ambos

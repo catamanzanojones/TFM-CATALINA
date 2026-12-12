@@ -7,10 +7,16 @@ fragmento del top-k contenga la respuesta, no solo que coincida la página. En l
 multi-hop tienen que aparecer todas las partes.
 
 Uso (desde la raíz del proyecto):
-    python -m scripts.control_recuperacion
+    python -m scripts.control_recuperacion                (solo recuperación, sin generar)
+    python -m scripts.control_recuperacion --respuestas   (prueba cualitativa: 12 respuestas,
+                                                           con y sin expansión al padre)
 """
 
+import json
+import sys
+
 from src import config
+from src.pipeline import preguntar
 from src.retrieval.retriever import cargar_indice, recuperar
 
 # "esperados": una entrada por cada dato necesario: (página, id del chunk).
@@ -32,6 +38,30 @@ PREGUNTAS = [
                  "¿a qué dificultad hace el primer ataque y qué tipo de daño causa?",
      "esperados": [(300, "e0307"), (265, "e0214")]},
 ]
+
+FUERA_DE_DOMINIO = "¿Quién ganó el Mundial de 2010?"
+
+
+def prueba_cualitativa():
+    """Respuestas con y sin expansión, guardadas en storage/ (citan el libro)."""
+    salida = []
+    for pregunta in [p["pregunta"] for p in PREGUNTAS] + [FUERA_DE_DOMINIO]:
+        for expandir_padre in (False, True):
+            r = preguntar(pregunta, expandir_padre=expandir_padre)
+            fila = {
+                "pregunta": pregunta, "expansion": expandir_padre,
+                "respuesta": r.respuesta.texto,
+                "citas": r.respuesta.paginas_citadas,
+                "citas_sin_respaldo": r.respuesta.citas_sin_respaldo,
+                "sin_respuesta": r.respuesta.sin_respuesta,
+                "contextos": len(r.contextos),
+                "caracteres": sum(len(c.texto) for c in r.contextos),
+                "mejor_puntuacion": round(r.recuperados[0].puntuacion, 4),
+            }
+            salida.append(fila)
+            print(json.dumps(fila, ensure_ascii=False, indent=1), flush=True)
+            (config.CARPETA_STORAGE / "prueba_cualitativa.json").write_text(
+                json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def main():
@@ -57,4 +87,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    prueba_cualitativa() if "--respuestas" in sys.argv else main()
