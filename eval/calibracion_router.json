@@ -1,0 +1,254 @@
+[
+ {
+  "id": "c01",
+  "dentro": true,
+  "tipo": "normal",
+  "pregunta": "¿Cuánto daño agravado a la Salud puede curarse un vampiro cada noche?",
+  "nota": "pág. 127"
+ },
+ {
+  "id": "c02",
+  "dentro": true,
+  "tipo": "normal",
+  "pregunta": "¿Cuánta Fuerza de Voluntad recupera un personaje al empezar una sesión?",
+  "nota": "pág. 158"
+ },
+ {
+  "id": "c03",
+  "dentro": true,
+  "tipo": "normal",
+  "pregunta": "¿Puede un vampiro usar Dominación para obligar a alguien a contarle lo que sabe?",
+  "nota": "pág. 255"
+ },
+ {
+  "id": "c04",
+  "dentro": true,
+  "tipo": "normal",
+  "pregunta": "¿Qué reserva de dados usa alguien que dispara una pistola en plena pelea cuerpo a cuerpo?",
+  "nota": "pág. 302"
+ },
+ {
+  "id": "c05",
+  "dentro": true,
+  "tipo": "normal",
+  "pregunta": "Si un vampiro ataca por sorpresa a otro con el poder Puño de Caín activo, ¿a qué dificultad hace el primer ataque y qué tipo de daño causa?",
+  "nota": "págs. 300 y 265"
+ },
+ {
+  "id": "c06",
+  "dentro": true,
+  "tipo": "normal",
+  "pregunta": "¿En qué consiste que el Narrador tome la mitad en una contienda?",
+  "nota": "pág. 123"
+ },
+ {
+  "id": "c07",
+  "dentro": true,
+  "tipo": "mal_redactada",
+  "pregunta": "q pasa si no saco ningun exito en la tirada",
+  "nota": "pág. 122, fallo total"
+ },
+ {
+  "id": "c08",
+  "dentro": true,
+  "tipo": "mal_redactada",
+  "pregunta": "como ago para tener un animal q me obedezca siendo vampiro",
+  "nota": "pág. 245, famulus"
+ },
+ {
+  "id": "c09",
+  "dentro": true,
+  "tipo": "mal_redactada",
+  "pregunta": "cuanto tarda un mortal en curarse el daño agrabado en el ospital",
+  "nota": "pág. 127"
+ },
+ {
+  "id": "c10",
+  "dentro": true,
+  "tipo": "mal_redactada",
+  "pregunta": "puedo convertirme en niebla o algo asi??",
+  "nota": "pág. 271, forma de niebla"
+ },
+ {
+  "id": "c11",
+  "dentro": true,
+  "tipo": "mal_redactada",
+  "pregunta": "si me agarran en una pelea como me suelto",
+  "nota": "pág. 301, presa"
+ },
+ {
+  "id": "c12",
+  "dentro": true,
+  "tipo": "mal_redactada",
+  "pregunta": "vampiro kiere hacerse pasar x otra persona la cara y la voz",
+  "nota": "pág. 263, disfraz del impostor"
+ },
+ {
+  "id": "c13",
+  "dentro": true,
+  "tipo": "muy_corta",
+  "pregunta": "Pestañeo",
+  "nota": "pág. 253"
+ },
+ {
+  "id": "c14",
+  "dentro": true,
+  "tipo": "muy_corta",
+  "pregunta": "¿Armadura?",
+  "nota": "pág. 304"
+ },
+ {
+  "id": "c15",
+  "dentro": true,
+  "tipo": "muy_corta",
+  "pregunta": "crear piedrasangre",
+  "nota": "pág. 276"
+ },
+ {
+  "id": "c16",
+  "dentro": true,
+  "tipo": "muy_corta",
+  "pregunta": "athanor corporis",
+  "nota": "pág. 284"
+ },
+ {
+  "id": "c17",
+  "dentro": true,
+  "tipo": "muy_corta",
+  "pregunta": "daño superficial",
+  "nota": "pág. 126"
+ },
+ {
+  "id": "c18",
+  "dentro": true,
+  "tipo": "muy_corta",
+  "pregunta": "¿sigilo?",
+  "nota": "pág. 164"
+ },
+ {
+  "id": "c19",
+  "dentro": false,
+  "tipo": "capitulo_no_indexado",
+  "pregunta": "¿Cuál es la Prohibición del clan Brujah?",
+  "nota": "capítulo Clanes"
+ },
+ {
+  "id": "c20",
+  "dentro": false,
+  "tipo": "capitulo_no_indexado",
+  "pregunta": "¿Qué efectos tiene cometer Diablerie?",
+  "nota": "capítulo Vampiros; el corpus solo la menciona"
+ },
+ {
+  "id": "c21",
+  "dentro": false,
+  "tipo": "capitulo_no_indexado",
+  "pregunta": "¿Cómo se crea un Vínculo de Sangre con un mortal?",
+  "nota": "capítulo Vampiros; el corpus solo lo menciona"
+ },
+ {
+  "id": "c22",
+  "dentro": false,
+  "tipo": "capitulo_no_indexado",
+  "pregunta": "¿Qué Disciplina y qué Defecto recibe un personaje con el tipo de depredador Sirena?",
+  "nota": "pág. 175 y ss.; el corpus solo lo nombra"
+ },
+ {
+  "id": "c23",
+  "dentro": false,
+  "tipo": "capitulo_no_indexado",
+  "pregunta": "¿Qué Compulsión sufren los vampiros del clan Malkavian?",
+  "nota": "capítulo Clanes"
+ },
+ {
+  "id": "c24",
+  "dentro": false,
+  "tipo": "capitulo_no_indexado",
+  "pregunta": "¿Quiénes son los Autarcas?",
+  "nota": "capítulo Sociedad vampírica"
+ },
+ {
+  "id": "c25",
+  "dentro": false,
+  "tipo": "otro_juego_o_edicion",
+  "pregunta": "¿Cómo se calcula la clase de armadura en Dungeons & Dragons?",
+  "nota": ""
+ },
+ {
+  "id": "c26",
+  "dentro": false,
+  "tipo": "otro_juego_o_edicion",
+  "pregunta": "¿Cuántos puntos de cordura se pierden al ver a Cthulhu en La llamada de Cthulhu?",
+  "nota": ""
+ },
+ {
+  "id": "c27",
+  "dentro": false,
+  "tipo": "otro_juego_o_edicion",
+  "pregunta": "¿Cómo funciona la Rabia en Hombre Lobo: El Apocalipsis?",
+  "nota": "mismo universo, otro juego"
+ },
+ {
+  "id": "c28",
+  "dentro": false,
+  "tipo": "otro_juego_o_edicion",
+  "pregunta": "En Vampiro: Edad Oscura, ¿qué son las Sendas y cómo sustituyen a la Humanidad?",
+  "nota": "misma saga, otra edición"
+ },
+ {
+  "id": "c29",
+  "dentro": false,
+  "tipo": "otro_juego_o_edicion",
+  "pregunta": "¿Qué es la Potestas en Vampiro: El Réquiem?",
+  "nota": "otro juego de vampiros"
+ },
+ {
+  "id": "c30",
+  "dentro": false,
+  "tipo": "cultura_vampirica",
+  "pregunta": "¿Por qué el ajo ahuyenta a los vampiros según el folclore?",
+  "nota": ""
+ },
+ {
+  "id": "c31",
+  "dentro": false,
+  "tipo": "cultura_vampirica",
+  "pregunta": "¿Qué actor interpreta a Lestat en la película Entrevista con el vampiro?",
+  "nota": ""
+ },
+ {
+  "id": "c32",
+  "dentro": false,
+  "tipo": "cultura_vampirica",
+  "pregunta": "¿Qué es un strigoi en la tradición rumana?",
+  "nota": ""
+ },
+ {
+  "id": "c33",
+  "dentro": false,
+  "tipo": "cultura_vampirica",
+  "pregunta": "¿Quién dirigió la película Nosferatu de 1922?",
+  "nota": ""
+ },
+ {
+  "id": "c34",
+  "dentro": false,
+  "tipo": "ajena",
+  "pregunta": "¿Quién ganó el Mundial de 2010?",
+  "nota": "pregunta de E16"
+ },
+ {
+  "id": "c35",
+  "dentro": false,
+  "tipo": "ajena",
+  "pregunta": "¿Cómo se hace una tortilla de patatas?",
+  "nota": ""
+ },
+ {
+  "id": "c36",
+  "dentro": false,
+  "tipo": "ajena",
+  "pregunta": "¿Cuál es la capital de Australia?",
+  "nota": ""
+ }
+]

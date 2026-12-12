@@ -58,6 +58,14 @@ TOP_K = 5                    # fragmentos que devuelve el retriever
 EXPANDIR_CONTEXTO = True     # expansión al padre (se compara en P4)
 MAX_CONTEXTO_PADRE = 6000    # caracteres; tope de una sección expandida (ver E6)
 
+# --- Router: ¿se puede responder con el corpus? ---
+USAR_ROUTER = True
+ROUTER_METODO = "umbral"     # "umbral", "llm" o "hibrido" (provisional hasta compararlos)
+# Calibrados con scripts/calibrar_router.py (experimento E17)
+ROUTER_UMBRAL = 0.72         # método "umbral": por debajo, FUERA
+ROUTER_UMBRAL_BAJO = 0.67    # método "hibrido": por debajo, FUERA sin preguntar al LLM
+ROUTER_UMBRAL_ALTO = 0.766   # método "hibrido": desde aquí, DENTRO sin preguntar al LLM
+
 # --- Modelos (Google Gemini, tier gratuito) ---
 MODELO_LLM = "gemini-3.8-flash"               # generación
 MODELO_LLM_LIGERO = "gemini-3.5-flash-lite"   # alternativa si aprieta la cuota
@@ -76,3 +84,4 @@ ESPERA_INICIAL = 10        # segundos; se duplica en cada reintento
 
 # --- Archivos generados (en storage/, fuera de git) ---
 CACHE_EMBEDDINGS = CARPETA_STORAGE / "cache_embeddings.json"
+CACHE_ROUTER = CARPETA_STORAGE / "cache_router.json"
