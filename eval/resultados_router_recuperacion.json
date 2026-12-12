@@ -1,0 +1,293 @@
+{
+ "preguntas_pendientes_de_validar": 19,
+ "recuperacion": {
+  "total": {
+   "preguntas": 15,
+   "top_1": 0.7333,
+   "top_3": 0.8,
+   "top_5": 0.8667,
+   "mrr": 0.791
+  },
+  "directa": {
+   "preguntas": 11,
+   "top_1": 1.0,
+   "top_3": 1.0,
+   "top_5": 1.0,
+   "mrr": 1.0
+  },
+  "multi_hop": {
+   "preguntas": 4,
+   "top_1": 0.0,
+   "top_3": 0.25,
+   "top_5": 0.5,
+   "mrr": 0.2164
+  }
+ },
+ "router": null,
+ "detalle": [
+  {
+   "id": "d01",
+   "tipo": "directa",
+   "coseno_top1": 0.7763,
+   "puestos_por_dato": [
+    1
+   ],
+   "puesto": 1,
+   "top5": [
+    "e0012",
+    "e0022",
+    "e0003",
+    "e0015",
+    "e0010"
+   ]
+  },
+  {
+   "id": "d02",
+   "tipo": "directa",
+   "coseno_top1": 0.7835,
+   "puestos_por_dato": [
+    1
+   ],
+   "puesto": 1,
+   "top5": [
+    "e0018",
+    "e0005",
+    "e0025",
+    "e0320",
+    "e0027"
+   ]
+  },
+  {
+   "id": "d03",
+   "tipo": "directa",
+   "coseno_top1": 0.7687,
+   "puestos_por_dato": [
+    1
+   ],
+   "puesto": 1,
+   "top5": [
+    "e0040",
+    "e0082",
+    "e0046",
+    "e0002",
+    "e0134"
+   ]
+  },
+  {
+   "id": "d04",
+   "tipo": "directa",
+   "coseno_top1": 0.8047,
+   "puestos_por_dato": [
+    1
+   ],
+   "puesto": 1,
+   "top5": [
+    "e0007",
+    "e0100",
+    "e0101",
+    "e0068",
+    "e0103"
+   ]
+  },
+  {
+   "id": "d05",
+   "tipo": "directa",
+   "coseno_top1": 0.8313,
+   "puestos_por_dato": [
+    1
+   ],
+   "puesto": 1,
+   "top5": [
+    "e0102",
+    "e0019",
+    "e0100",
+    "e0101",
+    "e0103"
+   ]
+  },
+  {
+   "id": "d06",
+   "tipo": "directa",
+   "coseno_top1": 0.8634,
+   "puestos_por_dato": [
+    1
+   ],
+   "puesto": 1,
+   "top5": [
+    "e0060",
+    "e0057",
+    "e0085",
+    "e0076",
+    "e0059"
+   ]
+  },
+  {
+   "id": "d07",
+   "tipo": "directa",
+   "coseno_top1": 0.8273,
+   "puestos_por_dato": [
+    1
+   ],
+   "puesto": 1,
+   "top5": [
+    "e0136",
+    "e0135",
+    "e0133",
+    "e0137",
+    "e0134"
+   ]
+  },
+  {
+   "id": "d08",
+   "tipo": "directa",
+   "coseno_top1": 0.7237,
+   "puestos_por_dato": [
+    1
+   ],
+   "puesto": 1,
+   "top5": [
+    "e0197",
+    "e0198",
+    "e0152",
+    "e0196",
+    "e0199"
+   ]
+  },
+  {
+   "id": "d09",
+   "tipo": "directa",
+   "coseno_top1": 0.7097,
+   "puestos_por_dato": [
+    1
+   ],
+   "puesto": 1,
+   "top5": [
+    "e0233",
+    "e0085",
+    "e0215",
+    "e0073",
+    "e0184"
+   ]
+  },
+  {
+   "id": "d10",
+   "tipo": "directa",
+   "coseno_top1": 0.738,
+   "puestos_por_dato": [
+    1
+   ],
+   "puesto": 1,
+   "top5": [
+    "e0301",
+    "e0302",
+    "e0027",
+    "e0311",
+    "e0307"
+   ]
+  },
+  {
+   "id": "d11",
+   "tipo": "directa",
+   "coseno_top1": 0.7709,
+   "puestos_por_dato": [
+    1
+   ],
+   "puesto": 1,
+   "top5": [
+    "e0314",
+    "e0008",
+    "e0010",
+    "e0317",
+    "e0026"
+   ]
+  },
+  {
+   "id": "m01",
+   "tipo": "multi_hop",
+   "coseno_top1": 0.7542,
+   "puestos_por_dato": [
+    1,
+    2
+   ],
+   "puesto": 2,
+   "top5": [
+    "e0040",
+    "e0082",
+    "e0046",
+    "e0292",
+    "e0002"
+   ]
+  },
+  {
+   "id": "m02",
+   "tipo": "multi_hop",
+   "coseno_top1": 0.7894,
+   "puestos_por_dato": [
+    7,
+    1
+   ],
+   "puesto": 7,
+   "top5": [
+    "e0185",
+    "e0190",
+    "e0186",
+    "e0183",
+    "e0189"
+   ]
+  },
+  {
+   "id": "m03",
+   "tipo": "multi_hop",
+   "coseno_top1": 0.7724,
+   "puestos_por_dato": [
+    5,
+    1
+   ],
+   "puesto": 5,
+   "top5": [
+    "e0032",
+    "e0316",
+    "e0315",
+    "e0031",
+    "e0092"
+   ]
+  },
+  {
+   "id": "m04",
+   "tipo": "multi_hop",
+   "coseno_top1": 0.7361,
+   "puestos_por_dato": [
+    1,
+    44
+   ],
+   "puesto": 44,
+   "top5": [
+    "e0313",
+    "e0312",
+    "e0310",
+    "e0314",
+    "e0026"
+   ]
+  },
+  {
+   "id": "f01",
+   "tipo": "fuera_de_dominio",
+   "coseno_top1": 0.6856
+  },
+  {
+   "id": "f02",
+   "tipo": "fuera_de_dominio",
+   "coseno_top1": 0.672
+  },
+  {
+   "id": "f03",
+   "tipo": "fuera_de_dominio",
+   "coseno_top1": 0.6291
+  },
+  {
+   "id": "f04",
+   "tipo": "fuera_de_dominio",
+   "coseno_top1": 0.5805
+  }
+ ]
+}
