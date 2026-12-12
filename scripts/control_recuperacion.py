@@ -47,7 +47,8 @@ def prueba_cualitativa():
     salida = []
     for pregunta in [p["pregunta"] for p in PREGUNTAS] + [FUERA_DE_DOMINIO]:
         for expandir_padre in (False, True):
-            r = preguntar(pregunta, expandir_padre=expandir_padre)
+            # Sin router: E15 y E16 se midieron así.
+            r = preguntar(pregunta, expandir_padre=expandir_padre, usar_router=False)
             fila = {
                 "pregunta": pregunta, "expansion": expandir_padre,
                 "respuesta": r.respuesta.texto,

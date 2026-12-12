@@ -42,6 +42,11 @@ def cubre(c: Contexto, cita: tuple[int, int]) -> bool:
     return c.pagina_inicio is not None and c.pagina_inicio <= cita[0] and cita[1] <= c.pagina_fin
 
 
+def respuesta_rechazada() -> Respuesta:
+    """Respuesta fija cuando el router rechaza la pregunta: no se llama al LLM."""
+    return Respuesta(NO_LO_SE, [], [], [], sin_respuesta=True)
+
+
 def generar(pregunta: str, contextos: list[Contexto]) -> Respuesta:
     texto = generar_texto(construir_prompt(pregunta, contextos), INSTRUCCIONES)
     citas = extraer_citas(texto)
