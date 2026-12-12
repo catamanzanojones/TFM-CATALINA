@@ -53,6 +53,11 @@ CHUNK_TAMANO_MIN = 300    # secciones más cortas se unen a la siguiente
 CHUNK_FIJO_TAMANO = 1000  # caracteres
 CHUNK_FIJO_OVERLAP = 200  # caracteres
 
+# --- Recuperación y contexto para el LLM ---
+TOP_K = 5                    # fragmentos que devuelve el retriever
+EXPANDIR_CONTEXTO = True     # expansión al padre (se compara en P4)
+MAX_CONTEXTO_PADRE = 6000    # caracteres; tope de una sección expandida (ver E6)
+
 # --- Modelos (Google Gemini, tier gratuito) ---
 MODELO_LLM = "gemini-3.8-flash"               # generación
 MODELO_LLM_LIGERO = "gemini-3.5-flash-lite"   # alternativa si aprieta la cuota
