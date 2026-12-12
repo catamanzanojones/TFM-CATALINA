@@ -1,0 +1,323 @@
+[
+ {
+  "id": "d01",
+  "tipo": "directa",
+  "capitulo": "Reglas",
+  "pregunta": "¿Cuándo puede el Narrador dar por superada una tarea sin que el jugador tire dados?",
+  "respuesta_esperada": "Cuando la reserva de dados del personaje es al menos el doble de la dificultad. Es decisión del Narrador y es raro en combate o situaciones de estrés.",
+  "paginas_esperadas": [
+   120
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0012"
+   ]
+  ],
+  "nota": "El libro dice 'dos veces la dificultad'; 'al menos' es una interpretación que hay que validar.",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "d02",
+  "tipo": "directa",
+  "capitulo": "Reglas",
+  "pregunta": "Si varios personajes colaboran en la misma tarea, ¿cómo se forma la reserva de dados?",
+  "respuesta_esperada": "Se usa la reserva más alta de los participantes y se suma un dado por cada ayudante con al menos un punto en la Habilidad implicada. Si no hay Habilidad implicada, puede ayudar cualquiera.",
+  "paginas_esperadas": [
+   122
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0018"
+   ]
+  ],
+  "nota": "",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "d03",
+  "tipo": "directa",
+  "capitulo": "Reglas",
+  "pregunta": "¿Cuántos puntos de Experiencia se reparten normalmente por sesión y al acabar una historia?",
+  "respuesta_esperada": "1 punto por sesión jugada y 1 más al final de cada historia. Para un progreso más rápido, el Narrador puede dar 2 por sesión.",
+  "paginas_esperadas": [
+   130
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0040"
+   ]
+  ],
+  "nota": "",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "d04",
+  "tipo": "directa",
+  "capitulo": "Personajes",
+  "pregunta": "¿Cómo se calculan la Salud y la Fuerza de Voluntad de un personaje nuevo?",
+  "respuesta_esperada": "Salud = Resistencia + 3. Fuerza de Voluntad = Compostura + Resolución.",
+  "paginas_esperadas": [
+   144
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0068",
+    "e0007",
+    "e0045"
+   ]
+  ],
+  "nota": "También está en las págs. 119 y en el resumen de creación (135-137).",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "d05",
+  "tipo": "directa",
+  "capitulo": "Personajes",
+  "pregunta": "¿Para qué se puede gastar un punto de Fuerza de Voluntad?",
+  "respuesta_esperada": "Para repetir hasta tres dados normales; controlar al personaje un turno durante un Frenesí o una coacción sobrenatural; hacer pequeños movimientos con una estaca en el corazón; o ignorar un turno las penalizaciones por daño a la Salud.",
+  "paginas_esperadas": [
+   158
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0102"
+   ]
+  ],
+  "nota": "La pág. 122 solo recoge el primer uso: no basta.",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "d06",
+  "tipo": "directa",
+  "capitulo": "Personajes",
+  "pregunta": "¿Qué cambia en la creación de un personaje de Sangre Débil respecto al Clan y las Disciplinas?",
+  "respuesta_esperada": "No elige Clan ni recibe puntos de Disciplinas. Obtiene Disciplinas temporales según la Resonancia de la sangre que bebe y puede aprender Alquimia de Sangre Débil.",
+  "paginas_esperadas": [
+   142
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0060"
+   ]
+  ],
+  "nota": "",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "d07",
+  "tipo": "directa",
+  "capitulo": "Disciplinas",
+  "pregunta": "¿Cuántos poderes de Disciplina puede activar un vampiro en un mismo turno?",
+  "respuesta_esperada": "Uno por turno, aunque puede mantener activos a la vez cuantos quiera.",
+  "paginas_esperadas": [
+   244
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0136"
+   ]
+  ],
+  "nota": "La pág. 284 da la misma regla, pero solo para alquimistas: no se acepta.",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "d08",
+  "tipo": "directa",
+  "capitulo": "Disciplinas",
+  "pregunta": "El poder que silencia los pasos de un vampiro, ¿engaña también a los micrófonos?",
+  "respuesta_esperada": "No. Solo afecta a quien podría oírlo en persona; no engaña a micrófonos ni a otros detectores electrónicos.",
+  "paginas_esperadas": [
+   261
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0197"
+   ]
+  ],
+  "nota": "No nombra el poder (Silencio de la muerte).",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "d09",
+  "tipo": "directa",
+  "capitulo": "Disciplinas",
+  "pregunta": "¿En qué tipo de suelo puede un vampiro hundirse en la tierra y en cuál no?",
+  "respuesta_esperada": "En superficies naturales, como roca, tierra o hierba. No en las artificiales, como hormigón o asfalto.",
+  "paginas_esperadas": [
+   271
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0233"
+   ]
+  ],
+  "nota": "",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "d10",
+  "tipo": "directa",
+  "capitulo": "Sistemas avanzados",
+  "pregunta": "¿Qué gana y qué arriesga quien se lanza a atacar descuidando por completo su defensa?",
+  "respuesta_esperada": "Gana +1 al daño, pero no puede defenderse. Si falla, quienes actúen contra él tienen un dado más el turno siguiente; con un arma a distancia, además vacía el cargador.",
+  "paginas_esperadas": [
+   298
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0301"
+   ]
+  ],
+  "nota": "",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "d11",
+  "tipo": "directa",
+  "capitulo": "Sistemas avanzados",
+  "pregunta": "¿Cuántos éxitos se restan normalmente al apuntar a una parte concreta del objetivo?",
+  "respuesta_esperada": "Normalmente 2 éxitos, aunque el Narrador puede variarlo según el blanco.",
+  "paginas_esperadas": [
+   303
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0314"
+   ]
+  ],
+  "nota": "El apartado empieza en la pág. 302; la cifra está en la 303.",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "m01",
+  "tipo": "multi_hop",
+  "capitulo": "Reglas + Personajes",
+  "pregunta": "Con el reparto normal de Experiencia por sesión, sin contar el punto de final de historia, ¿cuántas sesiones hacen falta para subir una Habilidad de 2 a 3?",
+  "respuesta_esperada": "9 sesiones: se gana 1 punto por sesión y subir una Habilidad cuesta el nuevo nivel × 3, es decir, 9 puntos.",
+  "paginas_esperadas": [
+   130,
+   151
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0040"
+   ],
+   [
+    "e0082",
+    "e0046"
+   ]
+  ],
+  "nota": "La tabla de costes se repite en la pág. 137.",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "m02",
+  "tipo": "multi_hop",
+  "capitulo": "Disciplinas",
+  "pregunta": "Un vampiro con Fortaleza 3 y el poder Mente imperturbable se resiste a Mesmerismo: ¿qué reserva tira y cuántos dados extra suma?",
+  "respuesta_esperada": "Inteligencia + Resolución, con 3 dados adicionales (sus puntos de Fortaleza).",
+  "paginas_esperadas": [
+   257,
+   258
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0177"
+   ],
+   [
+    "e0185"
+   ]
+  ],
+  "nota": "Combina dos Disciplinas distintas.",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "m03",
+  "tipo": "multi_hop",
+  "capitulo": "Personajes + Reglas",
+  "pregunta": "¿Cuántos niveles de daño agravado dejan fuera de combate a un vampiro con Resistencia 2 y en qué estado queda?",
+  "respuesta_esperada": "5 niveles, porque su Salud es Resistencia + 3. Queda en Letargo.",
+  "paginas_esperadas": [
+   144,
+   127
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0068",
+    "e0007",
+    "e0045",
+    "e0092"
+   ],
+   [
+    "e0032"
+   ]
+  ],
+  "nota": "La fórmula de la Salud está también en las págs. 119, 135-137 y 155.",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "m04",
+  "tipo": "multi_hop",
+  "capitulo": "Sistemas avanzados",
+  "pregunta": "Si un personaje recarga su arma y dispara en el mismo turno, ¿cómo afecta a su tirada de ataque?",
+  "respuesta_esperada": "Pierde 2 dados: recargar es una acción secundaria de dos dados y las acciones secundarias se restan de la acción principal.",
+  "paginas_esperadas": [
+   302,
+   298
+  ],
+  "fragmentos_correctos": [
+   [
+    "e0313"
+   ],
+   [
+    "e0303"
+   ]
+  ],
+  "nota": "Vale para la mayoría de las armas.",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "f01",
+  "tipo": "fuera_de_dominio",
+  "capitulo": null,
+  "pregunta": "¿Qué debilidad sufren los vampiros del clan Toreador?",
+  "respuesta_esperada": "No lo sé: el contexto recuperado no contiene la respuesta.",
+  "paginas_esperadas": [],
+  "fragmentos_correctos": [],
+  "nota": "Capítulo Clanes, no indexado.",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "f02",
+  "tipo": "fuera_de_dominio",
+  "capitulo": null,
+  "pregunta": "¿Cómo se hace la tirada de Remordimiento al final de una sesión?",
+  "respuesta_esperada": "No lo sé: el contexto recuperado no contiene la respuesta.",
+  "paginas_esperadas": [],
+  "fragmentos_correctos": [],
+  "nota": "Capítulo Vampiros (Humanidad), no indexado; el corpus solo la menciona en la pág. 281.",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "f03",
+  "tipo": "fuera_de_dominio",
+  "capitulo": null,
+  "pregunta": "En Dungeons & Dragons, ¿cómo funciona tirar un d20 con ventaja?",
+  "respuesta_esperada": "No lo sé: el contexto recuperado no contiene la respuesta.",
+  "paginas_esperadas": [],
+  "fragmentos_correctos": [],
+  "nota": "Otro juego de rol.",
+  "estado": "pendiente_validacion"
+ },
+ {
+  "id": "f04",
+  "tipo": "fuera_de_dominio",
+  "capitulo": null,
+  "pregunta": "¿En qué año se publicó la novela Drácula?",
+  "respuesta_esperada": "No lo sé: el contexto recuperado no contiene la respuesta.",
+  "paginas_esperadas": [],
+  "fragmentos_correctos": [],
+  "nota": "Cultura general sobre vampiros.",
+  "estado": "pendiente_validacion"
+ }
+]
