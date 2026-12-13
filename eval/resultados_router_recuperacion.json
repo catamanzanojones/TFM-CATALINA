@@ -23,7 +23,15 @@
    "mrr": 0.2164
   }
  },
- "router": null,
+ "router": {
+  "metodo": "hibrido",
+  "dentro_aceptadas": 15,
+  "dentro_rechazadas": 0,
+  "fuera_rechazadas": 4,
+  "fuera_aceptadas": 0,
+  "exactitud": 1.0,
+  "exactitud_equilibrada": 1.0
+ },
  "detalle": [
   {
    "id": "d01",
@@ -39,7 +47,12 @@
     "e0003",
     "e0015",
     "e0010"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "umbral",
+    "motivo": "coseno 0,776 ≥ umbral 0,766"
+   }
   },
   {
    "id": "d02",
@@ -55,7 +68,12 @@
     "e0025",
     "e0320",
     "e0027"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "umbral",
+    "motivo": "coseno 0,784 ≥ umbral 0,766"
+   }
   },
   {
    "id": "d03",
@@ -71,7 +89,12 @@
     "e0046",
     "e0002",
     "e0134"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "umbral",
+    "motivo": "coseno 0,769 ≥ umbral 0,766"
+   }
   },
   {
    "id": "d04",
@@ -87,7 +110,12 @@
     "e0101",
     "e0068",
     "e0103"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "umbral",
+    "motivo": "coseno 0,805 ≥ umbral 0,766"
+   }
   },
   {
    "id": "d05",
@@ -103,7 +131,12 @@
     "e0100",
     "e0101",
     "e0103"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "umbral",
+    "motivo": "coseno 0,831 ≥ umbral 0,766"
+   }
   },
   {
    "id": "d06",
@@ -119,7 +152,12 @@
     "e0085",
     "e0076",
     "e0059"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "umbral",
+    "motivo": "coseno 0,863 ≥ umbral 0,766"
+   }
   },
   {
    "id": "d07",
@@ -135,7 +173,12 @@
     "e0133",
     "e0137",
     "e0134"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "umbral",
+    "motivo": "coseno 0,827 ≥ umbral 0,766"
+   }
   },
   {
    "id": "d08",
@@ -151,7 +194,12 @@
     "e0152",
     "e0196",
     "e0199"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "llm",
+    "motivo": "coseno 0,724 en la zona gris [0,670, 0,766); el LLM la clasifica como DENTRO"
+   }
   },
   {
    "id": "d09",
@@ -167,7 +215,12 @@
     "e0215",
     "e0073",
     "e0184"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "llm",
+    "motivo": "coseno 0,710 en la zona gris [0,670, 0,766); el LLM la clasifica como DENTRO"
+   }
   },
   {
    "id": "d10",
@@ -183,7 +236,12 @@
     "e0027",
     "e0311",
     "e0307"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "llm",
+    "motivo": "coseno 0,738 en la zona gris [0,670, 0,766); el LLM la clasifica como DENTRO"
+   }
   },
   {
    "id": "d11",
@@ -199,7 +257,12 @@
     "e0010",
     "e0317",
     "e0026"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "umbral",
+    "motivo": "coseno 0,771 ≥ umbral 0,766"
+   }
   },
   {
    "id": "m01",
@@ -216,7 +279,12 @@
     "e0046",
     "e0292",
     "e0002"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "llm",
+    "motivo": "coseno 0,754 en la zona gris [0,670, 0,766); el LLM la clasifica como DENTRO"
+   }
   },
   {
    "id": "m02",
@@ -233,7 +301,12 @@
     "e0186",
     "e0183",
     "e0189"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "umbral",
+    "motivo": "coseno 0,789 ≥ umbral 0,766"
+   }
   },
   {
    "id": "m03",
@@ -250,7 +323,12 @@
     "e0315",
     "e0031",
     "e0092"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "umbral",
+    "motivo": "coseno 0,772 ≥ umbral 0,766"
+   }
   },
   {
    "id": "m04",
@@ -267,27 +345,52 @@
     "e0310",
     "e0314",
     "e0026"
-   ]
+   ],
+   "router": {
+    "dentro": true,
+    "metodo": "llm",
+    "motivo": "coseno 0,736 en la zona gris [0,670, 0,766); el LLM la clasifica como DENTRO"
+   }
   },
   {
    "id": "f01",
    "tipo": "fuera_de_dominio",
-   "coseno_top1": 0.6856
+   "coseno_top1": 0.6856,
+   "router": {
+    "dentro": false,
+    "metodo": "llm",
+    "motivo": "coseno 0,686 en la zona gris [0,670, 0,766); el LLM la clasifica como FUERA"
+   }
   },
   {
    "id": "f02",
    "tipo": "fuera_de_dominio",
-   "coseno_top1": 0.672
+   "coseno_top1": 0.672,
+   "router": {
+    "dentro": false,
+    "metodo": "llm",
+    "motivo": "coseno 0,672 en la zona gris [0,670, 0,766); el LLM la clasifica como FUERA"
+   }
   },
   {
    "id": "f03",
    "tipo": "fuera_de_dominio",
-   "coseno_top1": 0.6291
+   "coseno_top1": 0.6291,
+   "router": {
+    "dentro": false,
+    "metodo": "umbral",
+    "motivo": "coseno 0,629 < umbral 0,670"
+   }
   },
   {
    "id": "f04",
    "tipo": "fuera_de_dominio",
-   "coseno_top1": 0.5805
+   "coseno_top1": 0.5805,
+   "router": {
+    "dentro": false,
+    "metodo": "umbral",
+    "motivo": "coseno 0,580 < umbral 0,670"
+   }
   }
  ]
 }
