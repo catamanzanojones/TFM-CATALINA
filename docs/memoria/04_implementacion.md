@@ -854,8 +854,30 @@ coseno.
 *Conclusión*: se adopta el **híbrido**. El 1,000 es optimista, porque los límites se
 ajustaron con esas mismas preguntas; 0,944 es una estimación más prudente. Su punto
 débil son los límites, que dependen de una sola pregunta cada uno. La medida
-independiente será la del dataset de evaluación, donde 7 de las 19 preguntas caen en
-la zona gris (*pendiente*).
+independiente es la del dataset de evaluación (ver E20).
+
+**E20 — Router sobre el dataset de evaluación** (provisional hasta validar el
+dataset). *Objetivo*: medir el híbrido con preguntas que no se usaron para
+calibrarlo y sin reajustar nada después. *Procedimiento*: 19 preguntas (15 del dominio
+y 4 de fuera). Script: `scripts/evaluar_router_recuperacion.py`.
+
+| Método | Válidas aceptadas | De fuera rechazadas | Exactitud | Exactitud equilibrada |
+|---|---|---|---|---|
+| Híbrido | 15/15 | 4/4 | 1,000 | 1,000 |
+| Solo umbral (0,72), como referencia | 14/15 | 4/4 | 0,947 | 0,967 |
+
+El LLM decide 7 de las 19 (d08, d09, d10, m01, m04, f01 y f02); el coseno, las otras
+12. La diferencia entre métodos es una sola pregunta: d09 (hundirse en la tierra,
+0,710), que el umbral rechazaría aunque su fragmento correcto está en el primer
+puesto.
+
+*Comprobación de principio a fin*: d09 pasa el router y recibe una respuesta correcta
+con su cita; una pregunta de cultura general (f04) se rechaza sin llamar al LLM.
+
+*Conclusión*: el híbrido se mantiene. Cautela: con solo 4 preguntas de fuera, un
+único fallo bajaría la exactitud equilibrada a 0,875; el resultado es compatible con
+el de E19, pero no demuestra que el router no falle. Además, el router no arregla la
+recuperación: acepta bien m04, aunque falte uno de sus datos en el top-5 (E18).
 
 ### Pendientes (si da tiempo)
 - **P1 — Chunking de tamaño fijo vs. estructural**: misma evaluación con ambos
